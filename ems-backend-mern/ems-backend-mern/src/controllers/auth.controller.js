@@ -1,4 +1,4 @@
-import { login, logout, signup } from '../services/auth.service.js';
+import { login } from '../services/auth.service.js';
 import { loginSchema, signupSchema } from '../utils/validators.js';
 
 export const postSignup = async (req, res, next) => {

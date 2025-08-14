@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 dotenv.config();
+import { connectDB } from './config/db.js';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import User from './models/User.js'; // adjust path if needed
@@ -7,7 +8,9 @@ import Employee from './models/Employee.js'; // adjust path if needed
 
 const seedAdmin = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+
+    await connectDB();
+
     console.log('Connected to MongoDB');
 
     const existingAdmin = await User.findOne({ email: 'admin@ems.com' });

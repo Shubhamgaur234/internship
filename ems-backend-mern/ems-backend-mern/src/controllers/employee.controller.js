@@ -1,6 +1,6 @@
 import { employeeUpdateSchema, paginationSchema, signupSchema } from '../utils/validators.js';
 import { getEmployeeById, listAllEmployees, removeEmployee, updateEmployee } from '../services/employee.service.js';
-import { signup } from '../services/auth.service.js';
+import { login } from '../services/auth.service.js';
 
 export const getById = async (req, res, next) => {
   try {
@@ -22,7 +22,7 @@ export const add = async (req, res, next) => {
   try {
     const { value, error } = signupSchema.validate(req.body);
     if (error) return next(error);
-    const result = await signup(value, req.user.id);
+    const result = await login(value, req.user.id);
     res.status(201).json(result);
   } catch (e) { next(e); }
 };

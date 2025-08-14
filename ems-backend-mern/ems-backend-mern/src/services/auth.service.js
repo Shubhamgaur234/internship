@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
-import User from '../models/user.model.js';
-import { generateToken } from '../utils/jwt.js';
+import User from '../models/User.js';
+import { signToken } from '../utils/jwt.js';
 
 export const login = async ({ email, password }) => {
   const user = await User.findOne({ email });
@@ -18,7 +18,8 @@ export const login = async ({ email, password }) => {
     throw err;
   }
 
-  const { token, jti, exp } = generateToken(user);
+  const payload = { id: user._id, email: user.email, role: user.role };
+  const { token, jti, exp } = signToken(payload);
 
   return {
     token,

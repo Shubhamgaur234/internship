@@ -13,3 +13,4 @@ router.patch('/:id', update);
 router.delete('/:id', requireRole('admin'), remove);
 
 export default router;
+

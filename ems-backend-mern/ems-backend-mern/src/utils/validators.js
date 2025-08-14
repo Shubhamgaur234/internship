@@ -46,7 +46,9 @@ export const employeeUpdateSchema = Joi.object({
 // ---------- PAGINATION ----------
 export const paginationSchema = Joi.object({
   page: Joi.number().integer().min(1).default(1),
-  limit: Joi.number().integer().min(1).max(100).default(10)
+  pageSize: Joi.number().integer().min(1).max(100).default(10),
+  search: Joi.string().allow('').optional(),
+  status: Joi.string().valid('all', 'active', 'inactive').default('all')
 });
 
 // ---------- LEAVE APPLY ----------

@@ -26,10 +26,23 @@ export function AuthProvider({ children }) {
   }
 
   const logout = async () => {
-    try { await api.post('/auth/logout') } catch {}
-    localStorage.clear(); sessionStorage.clear()
-    setUser(null)
+  try {
+    const token = localStorage.getItem('token'); // or wherever you store it
+    if (token) {
+      await api.post(
+        '/auth/logout',
+        {},
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+    }
+  } catch (err) {
+    console.error('Logout error:', err);
+  } finally {
+    localStorage.clear();
+    sessionStorage.clear();
+    setUser(null);
   }
+};
 
   return (
     <AuthContext.Provider value={{ user, setUser, loading, login, logout }}>

@@ -1,0 +1,29 @@
+# Environment Variables Configuration
+# Copy this content to a new file named .env in the ems-backend-mern/ems-backend-mern/ directory
+
+# MongoDB Connection
+MONGO_URI=mongodb://localhost:27017/ems
+
+# Server Configuration
+PORT=5000
+
+# JWT Configuration
+JWT_SECRET=your-super-secret-jwt-key-here-change-this-in-production
+JWT_EXPIRES_IN=1d
+JWT_ISS=ems.api
+JWT_AUD=ems.client
+
+# Admin User Configuration (for seeding)
+ADMIN_EMAIL=admin@ems.com
+ADMIN_PASSWORD=admin123
+ADMIN_NAME=System Administrator
+
+# Frontend API Configuration
+VITE_API_PROXY=http://localhost:5000
+
+# Instructions:
+# 1. Create a new file named .env in the ems-backend-mern/ems-backend-mern/ directory
+# 2. Copy the above content (excluding the comments and instructions)
+# 3. Update the MONGO_URI with your actual MongoDB connection string
+# 4. Change the JWT_SECRET to a secure random string
+# 5. Update other values as needed for your environment 

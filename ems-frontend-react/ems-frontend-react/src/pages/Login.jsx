@@ -2,7 +2,7 @@ import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { useAuth } from '../hooks/useAuth.js'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 
 const schema = yup.object({
   email: yup.string().email().required(),
@@ -39,6 +39,15 @@ export default function Login() {
         </label>
         <button className="btn w-full" disabled={isSubmitting}>{isSubmitting?'Signing in...':'Sign in'}</button>
       </form>
+      
+      <div className="mt-4 text-center">
+        <p className="text-gray-600">
+          Don't have an account?{' '}
+          <Link to="/signup" className="text-blue-600 hover:underline">
+            Sign up here
+          </Link>
+        </p>
+      </div>
     </div>
   )
 }

@@ -8,6 +8,12 @@ export const getEmployeeById = async (id) => {
   return emp;
 };
 
+export const getEmployeeByUserId = async (userId) => {
+  const emp = await findByUserId(userId);
+  if (!emp) throw NotFound('Employee profile not found');
+  return emp;
+};
+
 export const listAllEmployees = async (params) => listEmployees(params);
 
 export const addEmployee = async (payload) => {
@@ -37,5 +43,5 @@ export const updateEmployee = async (id, payload, requester) => {
   }
 
   if (payload.name) await updateUserById(emp.user._id, { name: payload.name });
-  return updateEmployeeById(id, payload);
+  return updateEmployeeById(id, payload);
 };

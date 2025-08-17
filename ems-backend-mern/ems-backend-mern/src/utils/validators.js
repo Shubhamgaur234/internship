@@ -53,7 +53,29 @@ export const paginationSchema = Joi.object({
 
 // ---------- LEAVE APPLY ----------
 export const leaveApplySchema = Joi.object({
-  startDate: Joi.date().required(),
-  endDate: Joi.date().min(Joi.ref('startDate')).required(),
+  startDate: Joi.string().required(),
+  endDate: Joi.string().required(),
   reason: Joi.string().min(5).required()
+}).custom((value, helpers) => {
+  // Convert string dates to Date objects for validation
+  const startDate = new Date(value.startDate);
+  const endDate = new Date(value.endDate);
+  
+  if (isNaN(startDate.getTime())) {
+    return helpers.error('any.invalid', { message: 'Invalid start date' });
+  }
+  
+  if (isNaN(endDate.getTime())) {
+    return helpers.error('any.invalid', { message: 'Invalid end date' });
+  }
+  
+  if (endDate < startDate) {
+    return helpers.error('any.invalid', { message: 'End date must be after start date' });
+  }
+  
+  // Convert to Date objects for the service
+  value.startDate = startDate;
+  value.endDate = endDate;
+  
+  return value;
 });

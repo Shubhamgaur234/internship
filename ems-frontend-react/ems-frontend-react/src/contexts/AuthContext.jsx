@@ -7,12 +7,47 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
 
+  // Function to validate token with backend
+  const validateToken = async (token) => {
+    try {
+      const response = await api.get('/auth/validate', {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+      return response.data
+    } catch (error) {
+      return null
+    }
+  }
+
   useEffect(() => {
-    // Attempt to decode a stored payload (minimal: email/role saved separately)
-    const email = localStorage.getItem('email') || sessionStorage.getItem('email')
-    const role = localStorage.getItem('role') || sessionStorage.getItem('role')
-    if (email && role) setUser({ email, role })
-    setLoading(false)
+    const checkAuth = async () => {
+      try {
+        // Check for stored token
+        const token = localStorage.getItem('token') || sessionStorage.getItem('token')
+        
+        if (token) {
+          // Validate token with backend
+          const userData = await validateToken(token)
+          if (userData) {
+            setUser(userData)
+          } else {
+            // Token is invalid, clear storage
+            localStorage.clear()
+            sessionStorage.clear()
+            setUser(null)
+          }
+        } else {
+          setUser(null)
+        }
+      } catch (error) {
+        console.error('Auth check error:', error)
+        setUser(null)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    checkAuth()
   }, [])
 
   const login = async (email, password, remember) => {
@@ -26,23 +61,23 @@ export function AuthProvider({ children }) {
   }
 
   const logout = async () => {
-  try {
-    const token = localStorage.getItem('token'); // or wherever you store it
-    if (token) {
-      await api.post(
-        '/auth/logout',
-        {},
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+    try {
+      const token = localStorage.getItem('token') || sessionStorage.getItem('token')
+      if (token) {
+        await api.post(
+          '/auth/logout',
+          {},
+          { headers: { Authorization: `Bearer ${token}` } }
+        )
+      }
+    } catch (err) {
+      console.error('Logout error:', err)
+    } finally {
+      localStorage.clear()
+      sessionStorage.clear()
+      setUser(null)
     }
-  } catch (err) {
-    console.error('Logout error:', err);
-  } finally {
-    localStorage.clear();
-    sessionStorage.clear();
-    setUser(null);
   }
-};
 
   return (
     <AuthContext.Provider value={{ user, setUser, loading, login, logout }}>
